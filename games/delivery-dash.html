@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111522">
+<title>Delivery Dash — Wired Arcade</title>
+<style>
+:root{color-scheme:dark;--bg:#111522;--panel:#1b2133;--muted:#adb7cf;--ink:#f3f5ff;--green:#b9f46e;--line:#343e56}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,sans-serif}button,a{touch-action:manipulation}button{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:4px}header{border-bottom:1px solid var(--line)}.nav,main,footer{width:min(1200px,92%);margin:auto}.nav{height:76px;display:flex;align-items:center;gap:36px}.brand{font-size:23px;font-weight:850;letter-spacing:-1px}.brand span{color:var(--green)}nav{display:flex;gap:25px;color:var(--muted);font-weight:650}.back{display:inline-block;color:var(--muted);font-size:13px;margin-top:25px}.heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:12px 0 20px}h1{font-size:clamp(28px,4vw,38px);letter-spacing:-1.5px;margin:0;line-height:1.2}.subtitle{color:var(--muted);margin:7px 0 0}.badge{font-size:11px;letter-spacing:1.5px;color:var(--green);border:1px solid #4c6240;padding:6px 12px;border-radius:30px;white-space:nowrap;font-weight:700}.stage{height:min(66vh,640px);min-height:440px;position:relative;isolation:isolate;border:1px solid #43504b;border-radius:20px;overflow:hidden;background:#354a45}.stage>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:0}.hud{position:absolute;inset:20px 20px auto;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;pointer-events:none}.hud-left{display:flex;gap:10px}.stat,.pause{background:#111d23e8;border:1px solid #ffffff20;backdrop-filter:blur(6px);border-radius:12px}.stat{padding:9px 15px;min-width:100px}.stat small{display:block;color:#b6c8c2;font-size:10px;letter-spacing:1.3px;text-transform:uppercase;font-weight:750}.stat strong{font-size:23px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3}.stat strong em{font-style:normal;font-size:14px;color:#b6c8c2}.pause{pointer-events:auto;color:white;padding:11px 16px;font-weight:700}.map-wrap{position:absolute;right:20px;bottom:20px;background:#111d23e8;padding:9px;border:1px solid #ffffff25;border-radius:14px}.map-wrap canvas{display:block;width:128px;height:128px}.map-wrap small{display:block;text-align:center;letter-spacing:2px;font-size:9px;color:#c3d2c8;font-weight:700}.objective{position:absolute;left:20px;bottom:20px;max-width:calc(100% - 200px);background:#111d23ed;border:1px solid #ffffff25;border-radius:13px;padding:12px 17px;display:flex;gap:13px;align-items:center}.parcel{font-size:22px}.objective small{color:var(--green);font-size:10px;letter-spacing:1.6px;text-transform:uppercase;font-weight:750;display:block}.objective strong{font-size:15px}.toast{position:absolute;top:105px;left:50%;transform:translateX(-50%);padding:8px 18px;background:#b9f46e;color:#132211;border-radius:30px;font-size:13px;font-weight:800;white-space:nowrap;pointer-events:none}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#101a2370;backdrop-filter:blur(3px);padding:20px}.intro{background:#14222aee;border:1px solid #ffffff29;box-shadow:0 25px 80px #0004;border-radius:20px;text-align:center;padding:30px;max-width:420px}.intro .eyebrow{color:var(--green);font-size:11px;font-weight:750;letter-spacing:2px}.intro h2{font-size:36px;line-height:1.1;letter-spacing:-1.3px;margin:16px 0 12px}.intro p{color:#bbcbc9;margin:0 0 21px;font-size:14px}.primary{background:var(--green);color:#16200c;font-weight:800;border:0;padding:11px 26px;border-radius:9px}.intro .micro{font-size:11px;margin:15px 0 0;color:#96adaa}.details{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:20px 0}.detail{border:1px solid var(--line);border-radius:13px;padding:16px 19px;background:#171e2e}.detail strong{font-size:13px;display:block;margin-bottom:6px}.detail p{font-size:12px;color:var(--muted);margin:0}kbd{font:700 11px system-ui;border:1px solid #4a5672;background:#252e44;border-radius:4px;padding:2px 5px;color:#f3f5ff}.touch{position:absolute;bottom:105px;left:20px;display:none;grid-template-columns:repeat(3,44px);gap:5px}.touch button{border:1px solid #ffffff40;background:#111d23d9;color:#fff;font:700 20px system-ui;border-radius:9px;height:44px;touch-action:none;user-select:none}.touch button:first-child{grid-column:2}.touch button:nth-child(2){grid-column:1}.touch button.pressed{background:#69804b}footer{font-size:12px;color:var(--muted);padding:10px 0 25px}[hidden]{display:none!important}.error{color:#ffbab0!important}
+@media(pointer:coarse){.touch{display:grid}.intro .micro{font-size:11px}}@media(max-width:650px){.nav{gap:24px;height:66px}.brand{font-size:20px}nav{gap:18px}.heading{align-items:flex-start}.badge{font-size:9px;padding:5px 8px;letter-spacing:.6px}.subtitle{font-size:12px}.stage{min-height:460px;height:65vh;border-radius:14px}.hud{inset:12px 12px auto}.stat{min-width:75px;padding:8px 11px}.stat strong{font-size:21px}.pause{font-size:12px;padding:9px 10px}.map-wrap{bottom:12px;right:12px;padding:6px}.map-wrap canvas{width:90px;height:90px}.objective{left:12px;bottom:12px;padding:9px 11px;max-width:calc(100% - 124px);gap:8px}.objective strong{font-size:12px}.objective small{font-size:8px}.parcel{font-size:17px}.details{grid-template-columns:1fr;gap:8px}.detail{padding:11px 15px}.intro{padding:26px}.intro h2{font-size:31px}.toast{font-size:11px;top:90px}.touch{left:12px;bottom:110px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><a class="brand" href="../index.html">wired<span>arcade.</span></a><nav aria-label="Main navigation"><a href="../index.html">Games</a><a href="../emulator.html">Emulator</a></nav></div></header>
+<main><a class="back" href="../index.html">← Back to Games</a><div class="heading"><div><h1>Delivery Dash</h1><p class="subtitle">Tiny town. Five packages. One very busy little truck.</p></div><span class="badge">3D PROTOTYPE</span></div>
+<section class="stage" id="stage" aria-label="Delivery Dash game">
+<div class="hud"><div class="hud-left"><div class="stat"><small>Shift ends in</small><strong id="timer">1:30</strong></div><div class="stat"><small>Delivered</small><strong><span id="delivered">0</span> <em>/ 5</em></strong></div></div><button class="pause" id="pause" disabled>Pause</button></div>
+<div class="objective"><span class="parcel" aria-hidden="true">▣</span><div><small>Next delivery</small><strong id="destination">01 · Corner Café</strong></div></div>
+<div class="map-wrap"><canvas id="map" width="160" height="160" aria-label="Town map: your truck is white, delivery is green"></canvas><small>OAKLEAF TOWN</small></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="touch" aria-label="Driving controls"><button data-key="w" aria-label="Accelerate">↑</button><button data-key="a" aria-label="Steer left">←</button><button data-key="s" aria-label="Reverse">↓</button><button data-key="d" aria-label="Steer right">→</button></div>
+<div class="overlay" id="overlay"><div class="intro"><span class="eyebrow">WELCOME TO OAKLEAF</span><h2 id="overlay-title">Small truck.<br>Big delivery energy.</h2><p id="overlay-text">Drive through all five glowing green delivery rings before your 90-second shift ends.</p><button class="primary" id="start" disabled>Loading town…</button><p class="micro" id="load-status">Preparing your route</p></div></div>
+</section>
+<div class="details"><div class="detail"><strong>01 / Drive your route</strong><p><kbd>W</kbd> / <kbd>↑</kbd> accelerate · <kbd>S</kbd> / <kbd>↓</kbd> brake & reverse</p></div><div class="detail"><strong>02 / Take the corners</strong><p><kbd>A</kbd> <kbd>D</kbd> / <kbd>←</kbd> <kbd>→</kbd> steer · <kbd>Space</kbd> brake</p></div><div class="detail"><strong>03 / Follow the green</strong><p>Drive through the delivery rings. <kbd>P</kbd> pauses your shift.</p></div></div>
+<noscript><p>Enable JavaScript to play Delivery Dash.</p></noscript></main><footer>Early playable preview · Simple shapes, no downloaded models, and lightweight rendering.</footer>
+<script type="module">
+const $=id=>document.getElementById(id),stage=$('stage');
+try {
+ const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+ const scene=new THREE.Scene();scene.background=new THREE.Color('#b2c6b3');scene.fog=new THREE.Fog('#b2c6b3',64,125);
+ const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.domElement.setAttribute('aria-label','3D town driving view');stage.prepend(renderer.domElement);
+ const camera=new THREE.PerspectiveCamera(43,1,.1,150);
+ scene.add(new THREE.HemisphereLight('#fff9df','#59634d',2.5));const sun=new THREE.DirectionalLight('#fff0cf',2.6);sun.position.set(-15,30,15);scene.add(sun);
+ const mats=new Map(),boxGeometry=new THREE.BoxGeometry(1,1,1),colliders=[],wheels=[];
+ function material(color){if(!mats.has(color))mats.set(color,new THREE.MeshLambertMaterial({color}));return mats.get(color)}
+ function box(w,h,d,color,x,y,z,parent=scene){const mesh=new THREE.Mesh(boxGeometry,material(color));mesh.scale.set(w,h,d);mesh.position.set(x,y,z);parent.add(mesh);return mesh}
+ function cylinder(top,bottom,height,color,x,y,z,parent=scene,segments=8){const mesh=new THREE.Mesh(new THREE.CylinderGeometry(top,bottom,height,segments),material(color));mesh.position.set(x,y,z);parent.add(mesh);return mesh}
+ box(82,.5,82,'#8faa76',0,-.3,0);
+ // An easy-to-read street grid, with generous roads and pavement.
+ for(const n of [-18,0,18]){box(6,.08,75,'#596667',n,.01,0);box(75,.09,6,'#596667',0,.02,n);for(let p=-33;p<=33;p+=6){if(![-18,0,18].some(c=>Math.abs(p-c)<4)){box(.13,.02,2,'#d4d6b4',n,.08,p);box(2,.02,.13,'#d4d6b4',p,.09,n)}}}
+ const centers=[-27,-9,9,27],buildings=[];
+ function building(x,z,i){
+  const palette=['#f1dfbc','#d8b6a1','#b8c9c6','#e8cd92','#d1c3d8'];const h=3+(i%3)*.8;
+  box(12,.16,12,'#c9cbb3',x,.02,z);box(5.8,h,5.8,palette[i%palette.length],x,h/2+.15,z);
+  box(6.3,.32,6.3,['#ad674f','#738c82','#bd8c4d'][i%3],x,h+.3,z);
+  box(1.1,1.9,.1,'#596566',x,.95,z+2.96);
+  for(const dx of [-1.8,1.8]){box(.95,1.05,.12,'#6c9294',x+dx,1.8,z+2.98);box(.12,1.05,.95,'#6c9294',x+2.98,1.8,z+dx)}
+  box(1.4,.6,1.2,'#9d9e8b',x+1.5,h+.75,z-1.3);
+  colliders.push({x,z,hx:3.25,hz:3.25});buildings.push({x,z});
+ }
+ function tree(x,z,scale=1){cylinder(.15,.2,1.6*scale,'#796447',x,.8*scale,z);cylinder(.15,1.25*scale,2.5*scale,'#477d5c',x,2.6*scale,z);cylinder(.1,.95*scale,1.8*scale,'#60966a',x,3.7*scale,z)}
+ let index=0;for(const x of centers)for(const z of centers){const i=index++;if(i===5||i===10){box(12,.12,12,'#7a9a68',x,.02,z);cylinder(2.2,2.2,.15,'#c0ccad',x,.2,z,scene,16);cylinder(1.7,1.7,.12,'#6ea9a6',x,.32,z,scene,16);tree(x-3.8,z-3.5);tree(x+3.6,z+3.8);box(2,.3,.7,'#ad8054',x+3,.55,z-2)}else{building(x,z,i);tree(x-4.3,z-4.1,.75);if(i%2===0)tree(x+4.3,z+4,.7)}}
+ // Quiet street furniture and parked vehicles.
+ for(const [x,z] of [[-22,4],[4,-14],[22,-24],[-14,27]]){box(1.6,.65,3,'#8ea6b2',x,.6,z);box(1.3,.6,1.5,'#b9cbd0',x,1.2,z+.1);box(1.7,.23,.6,'#313d43',x,.3,z-1);box(1.7,.23,.6,'#313d43',x,.3,z+1);colliders.push({x,z,hx:1.1,hz:1.8})}
+ const truck=new THREE.Group();scene.add(truck);
+ cylinder(1.3,1.3,.025,'#56664b',0,.12,0,truck,12).scale.set(1,1,1.55);
+ box(1.7,.45,3,'#d7a547',0,.7,0,truck);box(1.6,1.45,1.45,'#f5c855',0,1.5,-.7,truck);box(1.47,.6,.06,'#365f66',0,1.65,-1.45,truck);box(1.7,.15,1.55,'#ffe18a',0,2.3,-.7,truck);
+ box(1.65,.55,1.45,'#d8b378',0,1.15,.8,truck);box(1.3,.7,1.1,'#b4824c',0,1.75,.8,truck);box(.17,.72,1.12,'#e9cc8a',0,1.75,.8,truck);box(1.75,.2,.15,'#e9ece0',0,.65,-1.57,truck);
+ for(const x of [-.6,.6])box(.32,.25,.08,'#fff6bd',x,1,-1.5,truck);
+ for(const x of [-.88,.88])for(const z of [-.9,1]){const wheel=cylinder(.36,.36,.26,'#303a41',x,.5,z,truck,10);wheel.rotation.z=Math.PI/2;wheels.push(wheel)}
+ const stops=[{x:0,z:6,name:'Corner Café'},{x:-18,z:-9,name:'Maple House'},{x:9,z:0,name:'Sunny Market'},{x:18,z:23,name:'Garden Studio'},{x:0,z:-25,name:'Northside Books'}];
+ const marker=new THREE.Group();scene.add(marker);const ring=new THREE.Mesh(new THREE.TorusGeometry(2.3,.16,6,32),new THREE.MeshBasicMaterial({color:'#b9f46e'}));ring.rotation.x=-Math.PI/2;ring.position.y=.22;marker.add(ring);
+ const arrow=new THREE.Mesh(new THREE.ConeGeometry(.75,1.15,4),material('#d5ff97'));arrow.rotation.z=Math.PI;arrow.position.y=4.5;marker.add(arrow);
+ const markerBox=box(.8,.8,.8,'#d5ff97',0,5.7,0,marker);box(.13,.82,.82,'#62934e',0,5.7,0,marker);
+ const keys=new Set(),map=$('map'),mapCtx=map.getContext('2d');let state='ready',remaining=90,delivered=0,speed=0,yaw=0,clock=0,previous=0,renderElapsed=0,toastUntil=0;
+ const car={x:0,z:22};
+ function toast(text){$('toast').textContent=text;$('toast').hidden=false;toastUntil=clock+2.2}
+ function updateHud(){const t=Math.max(0,Math.ceil(remaining));$('timer').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');$('delivered').textContent=delivered;$('destination').textContent=delivered<5?String(delivered+1).padStart(2,'0')+' · '+stops[delivered].name:'All packages delivered!';if(delivered<5){marker.position.set(stops[delivered].x,0,stops[delivered].z)}marker.visible=delivered<5}
+ function showOverlay(title,text,label){$('overlay-title').textContent=title;$('overlay-text').textContent=text;$('start').textContent=label;$('overlay').hidden=false}
+ function reset(){keys.clear();car.x=0;car.z=22;speed=0;yaw=0;remaining=90;delivered=0;state='playing';$('overlay').hidden=true;$('pause').disabled=false;$('pause').textContent='Pause';$('toast').hidden=true;updateHud();renderer.domElement.focus()}
+ function pause(){if(state==='playing'){state='paused';keys.clear();$('pause').textContent='Resume';showOverlay('Taking a breather.','Your timer is paused. Pick up your route whenever you’re ready.','Resume shift')}else if(state==='paused'){state='playing';$('overlay').hidden=true;$('pause').textContent='Pause';renderer.domElement.focus()}}
+ function finish(win){state='finished';keys.clear();$('pause').disabled=true;showOverlay(win?'Delivery legend.':'Shift’s over!',win?'All five packages delivered with '+Math.ceil(remaining)+' seconds to spare. Oakleaf thanks you.':delivered+' of 5 packages delivered. Have another go—you know the streets now.','Drive again')}
+ function blocked(x,z){return Math.abs(x)>36||Math.abs(z)>36||colliders.some(c=>Math.abs(x-c.x)<c.hx+.85&&Math.abs(z-c.z)<c.hz+.85)}
+ function drawMap(){mapCtx.fillStyle='#1c3030';mapCtx.fillRect(0,0,160,160);const px=x=>80+x*1.9;mapCtx.strokeStyle='#536766';mapCtx.lineWidth=11;for(const n of [-18,0,18]){mapCtx.beginPath();mapCtx.moveTo(px(n),5);mapCtx.lineTo(px(n),155);mapCtx.stroke();mapCtx.beginPath();mapCtx.moveTo(5,px(n));mapCtx.lineTo(155,px(n));mapCtx.stroke()}mapCtx.fillStyle='#91a08a';for(const b of buildings)mapCtx.fillRect(px(b.x)-5,px(b.z)-5,10,10);stops.forEach((s,i)=>{if(i<delivered)return;mapCtx.beginPath();mapCtx.arc(px(s.x),px(s.z),i===delivered?5:2.5,0,Math.PI*2);mapCtx.fillStyle=i===delivered?'#b9f46e':'#9db6a4';mapCtx.fill()});mapCtx.save();mapCtx.translate(px(car.x),px(car.z));mapCtx.rotate(-yaw);mapCtx.fillStyle='#fff5d9';mapCtx.beginPath();mapCtx.moveTo(0,-6);mapCtx.lineTo(-4,5);mapCtx.lineTo(4,5);mapCtx.closePath();mapCtx.fill();mapCtx.restore()}
+ function frame(time){requestAnimationFrame(frame);const dt=previous?Math.min((time-previous)/1000,.05):0;previous=time;clock+=dt;renderElapsed+=dt;
+  if(state==='playing'){
+   remaining=Math.max(0,remaining-dt);
+   const forward=keys.has('w')||keys.has('arrowup'),reverse=keys.has('s')||keys.has('arrowdown');
+   if(forward)speed+=15*dt;else if(reverse)speed-=19*dt;else speed*=Math.exp(-2.1*dt);
+   if(keys.has(' '))speed*=Math.exp(-9*dt);speed=Math.max(-6,Math.min(13,speed));
+   const steering=(keys.has('a')||keys.has('arrowleft')?1:0)-(keys.has('d')||keys.has('arrowright')?1:0);yaw+=steering*2.1*dt*Math.min(1,Math.abs(speed)/4)*Math.sign(speed);
+   const nx=car.x-Math.sin(yaw)*speed*dt,nz=car.z-Math.cos(yaw)*speed*dt;
+   if(!blocked(nx,car.z))car.x=nx;else speed*= -.15;
+   if(!blocked(car.x,nz))car.z=nz;else speed*= -.15;
+   if(delivered<5&&Math.hypot(car.x-stops[delivered].x,car.z-stops[delivered].z)<2.7){delivered++;toast('Package delivered! '+delivered+' / 5');if(delivered===5)finish(true)}
+   if(remaining<=0&&state==='playing')finish(false);updateHud();
+  }
+  truck.position.set(car.x,0,car.z);truck.rotation.y=yaw;markerBox.rotation.y=clock*.7;arrow.position.y=4.5+Math.sin(clock*3)*.3;ring.scale.setScalar(1+Math.sin(clock*3)*.06);for(const wheel of wheels)wheel.rotation.x+=state==='playing'?speed*dt:0;
+  const desired=new THREE.Vector3(car.x+22,29,car.z+27);camera.position.lerp(desired,1-Math.exp(-4*dt));camera.lookAt(car.x,0,car.z-3);
+  if(clock>toastUntil)$('toast').hidden=true;
+  if(renderElapsed>=1/30){renderer.render(scene,camera);drawMap();renderElapsed=0}
+ }
+ renderer.domElement.tabIndex=0;
+ $('start').onclick=()=>{if(state==='paused')pause();else reset()};$('pause').onclick=pause;
+ document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)&&state==='playing'){if(e.target instanceof HTMLButtonElement&&k===' ')return;e.preventDefault();keys.add(k)}if(k==='p'&&!e.repeat)pause()});document.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+ const clearKeys=()=>{keys.clear();document.querySelectorAll('.pressed').forEach(b=>b.classList.remove('pressed'))};
+ window.addEventListener('blur',()=>{clearKeys();if(state==='playing')pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden){clearKeys();if(state==='playing')pause()}});
+ document.querySelectorAll('[data-key]').forEach(button=>{button.addEventListener('pointerdown',e=>{e.preventDefault();button.setPointerCapture(e.pointerId);if(state==='playing'){keys.add(button.dataset.key);button.classList.add('pressed')}});for(const type of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(type,()=>{keys.delete(button.dataset.key);button.classList.remove('pressed')})});
+ function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+ new ResizeObserver(resize).observe(stage);resize();camera.position.set(22,29,49);updateHud();$('start').disabled=false;$('start').textContent='Start my shift →';$('load-status').textContent='WASD or arrow keys · 90 seconds · 5 deliveries';requestAnimationFrame(frame);
+ renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();if(state==='playing')pause();showOverlay('Graphics took a break.','Refresh this page to restore the 3D view.','Refresh page');$('start').onclick=()=>location.reload()});
+} catch(error) { $('overlay-title').textContent='The town couldn’t load.';$('overlay-text').textContent='Check your connection and make sure WebGL is enabled in your browser, then try again.';$('load-status').textContent=error.message;$('load-status').classList.add('error');$('start').disabled=false;$('start').textContent='Try again';$('start').onclick=()=>location.reload(); }
+</script>
+</body></html>
