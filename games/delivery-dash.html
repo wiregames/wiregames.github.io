@@ -10,7 +10,7 @@
 </head>
 <body>
 <header><div class="nav"><a class="brand" href="../index.html">wired<span>arcade.</span></a><nav aria-label="Main navigation"><a href="../index.html">Games</a><a href="../emulator.html">Emulator</a></nav></div></header>
-<main><a class="back" href="../index.html">← Back to Games</a><div class="heading"><div><h1>Delivery Dash</h1><p class="subtitle">Tiny town. Five packages. One very busy little truck.</p></div><span class="badge">3D PROTOTYPE</span></div>
+<main><a class="back" href="../index.html">← Back to Games</a><div class="heading"><div><h1>Delivery Dash</h1><p class="subtitle">A bird’s-eye delivery run. Five packages. One busy little truck.</p></div><span class="badge">TOP-DOWN PROTOTYPE</span></div>
 <section class="stage" id="stage" aria-label="Delivery Dash game">
 <div class="hud"><div class="hud-left"><div class="stat"><small>Shift ends in</small><strong id="timer">1:30</strong></div><div class="stat"><small>Delivered</small><strong><span id="delivered">0</span> <em>/ 5</em></strong></div></div><button class="pause" id="pause" disabled>Pause</button></div>
 <div class="objective"><span class="parcel" aria-hidden="true">▣</span><div><small>Next delivery</small><strong id="destination">01 · Corner Café</strong></div></div>
@@ -27,7 +27,7 @@ try {
  const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
  const scene=new THREE.Scene();scene.background=new THREE.Color('#b2c6b3');scene.fog=new THREE.Fog('#b2c6b3',64,125);
  const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.domElement.setAttribute('aria-label','3D town driving view');stage.prepend(renderer.domElement);
- const camera=new THREE.PerspectiveCamera(43,1,.1,150);
+ const camera=new THREE.OrthographicCamera(-26,26,20,-20,.1,150);camera.up.set(0,0,-1);
  scene.add(new THREE.HemisphereLight('#fff9df','#59634d',2.5));const sun=new THREE.DirectionalLight('#fff0cf',2.6);sun.position.set(-15,30,15);scene.add(sun);
  const mats=new Map(),boxGeometry=new THREE.BoxGeometry(1,1,1),colliders=[],wheels=[];
  function material(color){if(!mats.has(color))mats.set(color,new THREE.MeshLambertMaterial({color}));return mats.get(color)}
@@ -84,7 +84,7 @@ try {
    if(remaining<=0&&state==='playing')finish(false);updateHud();
   }
   truck.position.set(car.x,0,car.z);truck.rotation.y=yaw;markerBox.rotation.y=clock*.7;arrow.position.y=4.5+Math.sin(clock*3)*.3;ring.scale.setScalar(1+Math.sin(clock*3)*.06);for(const wheel of wheels)wheel.rotation.x+=state==='playing'?speed*dt:0;
-  const desired=new THREE.Vector3(car.x+22,29,car.z+27);camera.position.lerp(desired,1-Math.exp(-4*dt));camera.lookAt(car.x,0,car.z-3);
+  camera.position.set(car.x,60,car.z);camera.lookAt(car.x,0,car.z);
   if(clock>toastUntil)$('toast').hidden=true;
   if(renderElapsed>=1/30){renderer.render(scene,camera);drawMap();renderElapsed=0}
  }
@@ -94,8 +94,8 @@ try {
  const clearKeys=()=>{keys.clear();document.querySelectorAll('.pressed').forEach(b=>b.classList.remove('pressed'))};
  window.addEventListener('blur',()=>{clearKeys();if(state==='playing')pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden){clearKeys();if(state==='playing')pause()}});
  document.querySelectorAll('[data-key]').forEach(button=>{button.addEventListener('pointerdown',e=>{e.preventDefault();button.setPointerCapture(e.pointerId);if(state==='playing'){keys.add(button.dataset.key);button.classList.add('pressed')}});for(const type of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(type,()=>{keys.delete(button.dataset.key);button.classList.remove('pressed')})});
- function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
- new ResizeObserver(resize).observe(stage);resize();camera.position.set(22,29,49);updateHud();$('start').disabled=false;$('start').textContent='Start my shift →';$('load-status').textContent='WASD or arrow keys · 90 seconds · 5 deliveries';requestAnimationFrame(frame);
+ function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);const halfHeight=20;camera.left=-halfHeight*w/h;camera.right=halfHeight*w/h;camera.top=halfHeight;camera.bottom=-halfHeight;camera.updateProjectionMatrix()}
+ new ResizeObserver(resize).observe(stage);resize();camera.position.set(car.x,60,car.z);camera.lookAt(car.x,0,car.z);updateHud();$('start').disabled=false;$('start').textContent='Start my shift →';$('load-status').textContent='WASD or arrow keys · 90 seconds · 5 deliveries';requestAnimationFrame(frame);
  renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();if(state==='playing')pause();showOverlay('Graphics took a break.','Refresh this page to restore the 3D view.','Refresh page');$('start').onclick=()=>location.reload()});
 } catch(error) { $('overlay-title').textContent='The town couldn’t load.';$('overlay-text').textContent='Check your connection and make sure WebGL is enabled in your browser, then try again.';$('load-status').textContent=error.message;$('load-status').classList.add('error');$('start').disabled=false;$('start').textContent='Try again';$('start').onclick=()=>location.reload(); }
 </script>
