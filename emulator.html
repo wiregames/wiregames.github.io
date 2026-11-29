@@ -63,7 +63,7 @@ form.addEventListener('submit',event=>{
  const frame=document.createElement('iframe');playerFrame=frame;
  frame.title='EmulatorJS game player';frame.allow='autoplay; fullscreen; gamepad';
  frame.setAttribute('allowfullscreen','');
- frame.srcdoc='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,#game{width:100%;height:100%;margin:0;background:#0c1120;color:white}body{overflow:hidden}</style></head><body><div id="game"></div><script>Object.assign(window,'+encoded+');window.EJS_onGameStart=function(){parent.postMessage({type:"wired-emulator-started"},location.origin)};<\/script><script src="https://cdn.emulatorjs.org/stable/data/loader.js" onerror="parent.postMessage({type:\'wired-emulator-error\'},location.origin)"><\/script></body></html>';
+ frame.srcdoc='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,#game{width:100%;height:100%;margin:0;background:#0c1120;color:white}body{overflow:hidden}</style></head><body><div id="game"></div><script>Object.assign(window,'+encoded+');window.EJS_onGameStart=function(){parent.postMessage({type:"wired-emulator-started"},parent.location.origin)};<\/script><script src="https://cdn.emulatorjs.org/stable/data/loader.js" onerror="parent.postMessage({type:\'wired-emulator-error\'},parent.location.origin)"><\/script></body></html>';
  byId('rom-title').textContent=file.name;
  stage.hidden=false;byId('stop-game').hidden=false;byId('load-game').textContent='Reload / switch game';
  report('Loading EmulatorJS. The first launch can take a moment.');
