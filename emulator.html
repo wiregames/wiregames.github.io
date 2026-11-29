@@ -23,7 +23,7 @@ header{background:var(--bg)}.eyebrow{color:var(--green)}.browse{background:var(-
 <section class="emulator-intro"><span class="eyebrow">Your retro corner</span><h1>Emulator</h1><p>Load a game file from your device and play with EmulatorJS, right in your browser.</p></section>
 <form class="emulator-setup" id="emulator-form">
 <div class="emulator-fields"><div><label for="system">System</label><select id="system"><option value="nes">Nintendo (NES)</option><option value="snes">Super Nintendo (SNES)</option><option value="gb">Game Boy / Game Boy Color</option><option value="gba">Game Boy Advance</option><option value="segaMD">Sega Genesis / Mega Drive</option></select></div><div><label for="rom">Game file</label><input id="rom" type="file" accept=".nes,.sfc,.smc,.gb,.gbc,.gba,.gen,.md,.smd,.bin,.zip" required aria-describedby="file-help"></div></div>
-<p class="hint" id="file-help">Choose a ROM or ZIP file. The system is detected for common file types; choose it yourself for ZIP or BIN files.</p>
+<p class="hint" id="file-help">Choose a ROM or a ZIP containing one game. The system is detected from the ROM, including inside ZIP files. Choose the system yourself for BIN files.</p>
 <div class="emulator-actions" style="margin-top:20px"><button class="btn primary" type="submit" id="load-game">Load game</button><button class="btn" type="button" id="stop-game" hidden>Stop game</button></div>
 <p class="emulator-status" id="emulator-status" role="status" aria-live="polite">Choose a file to get started.</p>
 </form>
@@ -36,34 +36,86 @@ header{background:var(--bg)}.eyebrow{color:var(--green)}.browse{background:var(-
 const byId=id=>document.getElementById(id);
 const form=byId('emulator-form'),rom=byId('rom'),system=byId('system'),status=byId('emulator-status'),stage=byId('emulator-stage');
 const autoCore={nes:'nes',sfc:'snes',smc:'snes',gb:'gb',gbc:'gb',gba:'gba',gen:'segaMD',md:'segaMD',smd:'segaMD'};
-let gameUrl=null,playerFrame=null;
+let playerFrame=null,selectedGame=null,selectionVersion=0,frameFile=null;
+window.wiredGameFile=()=>frameFile;
 function report(text,error=false){status.textContent=text;status.classList.toggle('error',error);}
 function stopEmulator(){
- byId('player-host').replaceChildren();playerFrame=null;
- if(gameUrl){URL.revokeObjectURL(gameUrl);gameUrl=null;}
+ byId('player-host').replaceChildren();playerFrame=null;frameFile=null;
  stage.hidden=true;byId('stop-game').hidden=true;
  byId('load-game').textContent='Load game';
 }
-rom.addEventListener('change',()=>{
- const file=rom.files[0];if(!file)return;
- const ext=file.name.split('.').pop().toLowerCase();
- if(autoCore[ext])system.value=autoCore[ext];
- report(ext==='zip'||ext==='bin'?'File selected. Choose the matching system, then load your game.':'File selected. Ready to load.');
+const MAX_ROM_SIZE=64*1024*1024;
+function extension(name){return name.split('.').pop().toLowerCase();}
+const crcTable=Uint32Array.from({length:256},(_,n)=>{for(let i=0;i<8;i++)n=(n>>>1)^((n&1)?0xedb88320:0);return n>>>0;});
+function crc32(bytes){let crc=0xffffffff;for(const byte of bytes)crc=(crc>>>8)^crcTable[(crc^byte)&255];return (crc^0xffffffff)>>>0;}
+async function readZipGame(file){
+ // Read the central directory, then decompress only the selected game.
+ const tail=new Uint8Array(await file.slice(Math.max(0,file.size-65557)).arrayBuffer());
+ const view=new DataView(tail.buffer);let end=-1;
+ for(let i=tail.length-22;i>=0;i--)if(view.getUint32(i,true)===0x06054b50&&i+22+view.getUint16(i+20,true)===tail.length){end=i;break;}
+ if(end<0)throw Error('This ZIP could not be read. Extract it on your device and choose the ROM file.');
+ const count=view.getUint16(end+10,true),size=view.getUint32(end+12,true),offset=view.getUint32(end+16,true);
+ if(view.getUint16(end+4,true)!==0||view.getUint16(end+6,true)!==0||count===65535||size>4*1024*1024||offset+size>file.size)throw Error('This archive format is not supported. Extract it and choose the ROM file.');
+ const central=new DataView(await file.slice(offset,offset+size).arrayBuffer());
+ const candidates=[];let pos=0;
+ for(let i=0;i<count;i++){
+  if(pos+46>central.byteLength||central.getUint32(pos,true)!==0x02014b50)throw Error('The ZIP directory is damaged. Try the extracted ROM file.');
+  const nameSize=central.getUint16(pos+28,true),extraSize=central.getUint16(pos+30,true),commentSize=central.getUint16(pos+32,true);
+  if(pos+46+nameSize+extraSize+commentSize>central.byteLength)throw Error('The ZIP directory is incomplete.');
+  const name=new TextDecoder().decode(new Uint8Array(central.buffer,pos+46,nameSize));
+  if(!name.startsWith('__MACOSX/')&&!name.split('/').pop().startsWith('._')&&(autoCore[extension(name)]||extension(name)==='bin'))candidates.push({name,flags:central.getUint16(pos+8,true),method:central.getUint16(pos+10,true),crc:central.getUint32(pos+16,true),compressed:central.getUint32(pos+20,true),size:central.getUint32(pos+24,true),offset:central.getUint32(pos+42,true)});
+  pos+=46+nameSize+extraSize+commentSize;
+ }
+ if(candidates.length!==1)throw Error(candidates.length?'This ZIP contains multiple games. Extract it and select the one you want to play.':'No supported game was found in this ZIP. Extract it and choose a supported ROM file.');
+ const entry=candidates[0];
+ if(entry.flags&1)throw Error('Password-protected ZIP files are not supported. Choose the extracted ROM.');
+ if(!entry.size||entry.size>MAX_ROM_SIZE||entry.compressed>MAX_ROM_SIZE)throw Error('Choose a ROM smaller than 64 MB for this player.');
+ const local=new DataView(await file.slice(entry.offset,entry.offset+30).arrayBuffer());
+ if(local.byteLength!==30||local.getUint32(0,true)!==0x04034b50)throw Error('This ZIP entry is damaged.');
+ const start=entry.offset+30+local.getUint16(26,true)+local.getUint16(28,true);
+ if(start+entry.compressed>file.size)throw Error('This ZIP entry is incomplete.');
+ const compressed=file.slice(start,start+entry.compressed);let data;
+ if(entry.method===0)data=new Uint8Array(await compressed.arrayBuffer());
+ else if(entry.method===8){
+  let stream;try{stream=compressed.stream().pipeThrough(new DecompressionStream('deflate-raw'));}catch{throw Error('Your browser cannot extract this ZIP. Extract it on your device and select the ROM.');}
+  const reader=stream.getReader(),chunks=[];let total=0;
+  while(true){const {value,done}=await reader.read();if(done)break;total+=value.length;if(total>entry.size||total>MAX_ROM_SIZE){await reader.cancel();throw Error('The ZIP contains an invalid game file.');}chunks.push(value);}
+  data=new Uint8Array(total);let at=0;for(const chunk of chunks){data.set(chunk,at);at+=chunk.length;}
+ }else throw Error('This ZIP uses unsupported compression. Extract it and choose the ROM file.');
+ if(data.length!==entry.size||crc32(data)!==entry.crc)throw Error('The game file in this ZIP is damaged. Try a fresh copy of your file.');
+ return new File([data],entry.name.split('/').pop(),{type:'application/octet-stream'});
+}
+async function prepareGame(file){
+ if(!file||file.size===0)throw Error('Choose a game file with data.');
+ const ext=extension(file.name);
+ if(!autoCore[ext]&&!['zip','bin'].includes(ext))throw Error('Choose a supported ROM file or a ZIP containing one game.');
+ if(ext==='zip')return readZipGame(file);
+ if(file.size>MAX_ROM_SIZE)throw Error('Choose a ROM smaller than 64 MB for this player.');
+ return file;
+}
+rom.addEventListener('change',async()=>{
+ const version=++selectionVersion;selectedGame=null;byId('load-game').disabled=true;
+ const file=rom.files[0];if(!file){report('Choose a file to get started.');return;}
+ report(extension(file.name)==='zip'?'Checking the game inside your ZIP…':'Checking game file…');
+ try{
+  const prepared=await prepareGame(file);if(version!==selectionVersion)return;
+  selectedGame=prepared;const core=autoCore[extension(prepared.name)];if(core)system.value=core;
+  report(core?'Ready: '+prepared.name+' · '+system.selectedOptions[0].textContent:'Ready: '+prepared.name+'. Choose the matching system for this BIN file.');
+  byId('load-game').disabled=false;
+ }catch(error){if(version===selectionVersion)report(error.message,true);}
 });
 form.addEventListener('submit',event=>{
  event.preventDefault();
- const file=rom.files[0];if(!file){report('Choose a game file first.',true);return;}
- const ext=file.name.split('.').pop().toLowerCase();
- if(!autoCore[ext]&&!['zip','bin'].includes(ext)){report('Choose one of the supported ROM formats or a ZIP file.',true);return;}
- if(file.size===0){report('This file is empty. Choose a game file with data.',true);return;}
+ const file=selectedGame;if(!file){report('Select a supported game file first.',true);return;}
+ const detectedCore=autoCore[extension(file.name)];if(detectedCore)system.value=detectedCore;
  stopEmulator();
- gameUrl=URL.createObjectURL(file);
- const config={EJS_player:'#game',EJS_core:system.value,EJS_gameUrl:gameUrl,EJS_gameName:file.name.replace(/\.[^.]+$/,''),EJS_pathtodata:'https://cdn.emulatorjs.org/stable/data/',EJS_startOnLoaded:true,EJS_threads:false,EJS_color:'#b9f46e',EJS_backgroundColor:'#0c1120'};
+ const config={EJS_player:'#game',EJS_core:system.value,EJS_gameName:file.name.replace(/\.[^.]+$/,''),EJS_pathtodata:'https://cdn.emulatorjs.org/stable/data/',EJS_startOnLoaded:true,EJS_threads:false,EJS_color:'#b9f46e',EJS_backgroundColor:'#0c1120'};
+ frameFile=file;
  const encoded=JSON.stringify(config).replace(/</g,'\\u003c');
  const frame=document.createElement('iframe');playerFrame=frame;
  frame.title='EmulatorJS game player';frame.allow='autoplay; fullscreen; gamepad';
  frame.setAttribute('allowfullscreen','');
- frame.srcdoc='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,#game{width:100%;height:100%;margin:0;background:#0c1120;color:white}body{overflow:hidden}</style></head><body><div id="game"></div><script>Object.assign(window,'+encoded+');window.EJS_onGameStart=function(){parent.postMessage({type:"wired-emulator-started"},parent.location.origin)};<\/script><script src="https://cdn.emulatorjs.org/stable/data/loader.js" onerror="parent.postMessage({type:\'wired-emulator-error\'},parent.location.origin)"><\/script></body></html>';
+ frame.srcdoc='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,#game{width:100%;height:100%;margin:0;background:#0c1120;color:white}body{overflow:hidden}</style></head><body><div id="game"></div><script>Object.assign(window,'+encoded+');window.EJS_gameUrl=parent.wiredGameFile();window.EJS_onGameStart=function(){parent.postMessage({type:"wired-emulator-started"},parent.location.origin)};<\/script><script src="https://cdn.emulatorjs.org/stable/data/loader.js" onerror="parent.postMessage({type:\'wired-emulator-error\'},parent.location.origin)"><\/script></body></html>';
  byId('rom-title').textContent=file.name;
  stage.hidden=false;byId('stop-game').hidden=false;byId('load-game').textContent='Reload / switch game';
  report('Loading EmulatorJS. The first launch can take a moment.');
