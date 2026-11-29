@@ -21,6 +21,8 @@ main,footer{width:min(1200px,92%)}.brand{font-size:24px;white-space:nowrap}.bran
 /* Original Wired Arcade colors, with the game library layout retained. */
 :root{color-scheme:dark;--bg:#111522;--panel:#1b2133;--muted:#adb7cf;--ink:#f3f5ff;--green:#b9f46e;--line:#343e56}
 header{background:var(--bg)}.eyebrow{color:var(--green)}.browse{background:var(--green);color:#16200c}.card{background:var(--panel);box-shadow:none}.card:hover{box-shadow:0 8px 24px #0003}.filter{background:var(--panel);color:var(--muted)}.filter[aria-pressed=true]{color:#16200c}.btn{background:#252e44;color:var(--ink)}.primary{background:var(--green);color:#16200c}.notice{color:var(--green)}
+
+.card{color:var(--ink);text-decoration:none}.back-link{display:inline-block;color:var(--green);margin:30px 0 0;text-decoration:none;font-weight:700}.back-link:hover{text-decoration:underline}.game-heading h1{font-size:26px;letter-spacing:-.5px;margin:0}.game-page .game-panel{margin-top:20px}
 </style>
 </head>
 <body>
@@ -29,18 +31,11 @@ header{background:var(--bg)}.eyebrow{color:var(--green)}.browse{background:var(-
 <section class="hero" id="home-view" aria-label="Home"><span class="eyebrow">Small games. Big breaks.</span><h1>Your next<br>high score starts here.</h1><p>Three arcade favorites, straight in your browser. Free to play. No account or downloads needed.</p><a class="browse" href="#games">Browse games →</a></section>
 <section class="library" id="games-view" aria-labelledby="library-title" hidden><div class="library-header"><div><h1 id="library-title">Games</h1><p>Pick a game. Set a new best.</p></div></div><div class="filters" aria-label="Filter games"><button class="filter" data-filter="all" aria-pressed="true">All</button><button class="filter" data-filter="arcade" aria-pressed="false">Arcade</button><button class="filter" data-filter="puzzle" aria-pressed="false">Puzzle</button></div><p class="game-count" id="game-count">3 games</p>
 <section class="cards" aria-label="Choose a game">
-<button class="card" data-game="snake" data-category="arcade" aria-label="Play Snake"><div class="art" aria-hidden="true"><svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="snake-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#234b31" stroke-width="1"/></pattern></defs><rect width="300" height="300" fill="#112d20"/><rect width="300" height="300" fill="url(#snake-grid)"/><path d="M60 220V160H150V100H215" stroke="#091c11" stroke-width="38" fill="none" stroke-linejoin="round"/><path d="M60 212V152H150V92H215" stroke="#a9ed62" stroke-width="32" fill="none" stroke-linejoin="round"/><rect x="199" y="72" width="40" height="40" rx="10" fill="#c4ff7d"/><circle cx="226" cy="82" r="3" fill="#112d20"/><circle cx="226" cy="102" r="3" fill="#112d20"/><rect x="208" y="201" width="25" height="25" rx="7" fill="#ff7756"/><path d="M220 201Q220 191 229 190" stroke="#b7ed7c" stroke-width="4" fill="none"/><text x="24" y="40" fill="#91ba98" font-family="system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="3">CLASSIC ARCADE</text></svg></div><div class="card-info"><h2>Snake</h2><p>Arcade</p></div></button>
-<button class="card" data-game="pong" data-category="arcade" aria-label="Play Pong"><div class="art" aria-hidden="true"><svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="300" fill="#252050"/><path d="M150 0V300" stroke="#64568d" stroke-width="3" stroke-dasharray="10 12"/><rect x="38" y="142" width="17" height="92" rx="6" fill="#c7b0ff"/><rect x="245" y="65" width="17" height="92" rx="6" fill="#ffc179"/><path d="M105 183L161 137" stroke="#6b5ca0" stroke-width="5" stroke-linecap="round"/><path d="M125 184L175 143" stroke="#9b86d0" stroke-width="5" stroke-linecap="round"/><circle cx="190" cy="129" r="13" fill="#fff3d8"/><text x="24" y="40" fill="#b1a1d8" font-family="system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="3">ONE MORE RALLY</text></svg></div><div class="card-info"><h2>Pong</h2><p>Arcade</p></div></button>
-<button class="card" data-game="memory" data-category="puzzle" aria-label="Play Memory"><div class="art" aria-hidden="true"><svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="300" fill="#ffcb76"/><g transform="rotate(-10 150 155)"><rect x="42" y="66" width="93" height="111" rx="12" fill="#e99640"/><rect x="42" y="58" width="93" height="111" rx="12" fill="#fff2d7"/><path d="M88 83L99 107L124 113L105 130L106 155L88 143L67 155L70 130L52 113L77 107Z" fill="#e97545"/></g><g transform="rotate(12 190 180)"><rect x="151" y="133" width="99" height="117" rx="12" fill="#c65d38"/><rect x="151" y="125" width="99" height="117" rx="12" fill="#ed784e"/><text x="200" y="205" text-anchor="middle" font-family="system-ui,sans-serif" font-size="73" font-weight="800" fill="#ffeed1">?</text></g><text x="24" y="35" fill="#8b5724" font-family="system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="3">FIND YOUR MATCH</text></svg></div><div class="card-info"><h2>Memory</h2><p>Puzzle</p></div></button>
+<a class="card" href="games/snake.html" data-game="snake" data-category="arcade" aria-label="Play Snake"><div class="art" aria-hidden="true"><svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="snake-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#234b31" stroke-width="1"/></pattern></defs><rect width="300" height="300" fill="#112d20"/><rect width="300" height="300" fill="url(#snake-grid)"/><path d="M60 220V160H150V100H215" stroke="#091c11" stroke-width="38" fill="none" stroke-linejoin="round"/><path d="M60 212V152H150V92H215" stroke="#a9ed62" stroke-width="32" fill="none" stroke-linejoin="round"/><rect x="199" y="72" width="40" height="40" rx="10" fill="#c4ff7d"/><circle cx="226" cy="82" r="3" fill="#112d20"/><circle cx="226" cy="102" r="3" fill="#112d20"/><rect x="208" y="201" width="25" height="25" rx="7" fill="#ff7756"/><path d="M220 201Q220 191 229 190" stroke="#b7ed7c" stroke-width="4" fill="none"/><text x="24" y="40" fill="#91ba98" font-family="system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="3">CLASSIC ARCADE</text></svg></div><div class="card-info"><h2>Snake</h2><p>Arcade</p></div></a>
+<a class="card" href="games/pong.html" data-game="pong" data-category="arcade" aria-label="Play Pong"><div class="art" aria-hidden="true"><svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="300" fill="#252050"/><path d="M150 0V300" stroke="#64568d" stroke-width="3" stroke-dasharray="10 12"/><rect x="38" y="142" width="17" height="92" rx="6" fill="#c7b0ff"/><rect x="245" y="65" width="17" height="92" rx="6" fill="#ffc179"/><path d="M105 183L161 137" stroke="#6b5ca0" stroke-width="5" stroke-linecap="round"/><path d="M125 184L175 143" stroke="#9b86d0" stroke-width="5" stroke-linecap="round"/><circle cx="190" cy="129" r="13" fill="#fff3d8"/><text x="24" y="40" fill="#b1a1d8" font-family="system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="3">ONE MORE RALLY</text></svg></div><div class="card-info"><h2>Pong</h2><p>Arcade</p></div></a>
+<a class="card" href="games/memory.html" data-game="memory" data-category="puzzle" aria-label="Play Memory"><div class="art" aria-hidden="true"><svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="300" fill="#ffcb76"/><g transform="rotate(-10 150 155)"><rect x="42" y="66" width="93" height="111" rx="12" fill="#e99640"/><rect x="42" y="58" width="93" height="111" rx="12" fill="#fff2d7"/><path d="M88 83L99 107L124 113L105 130L106 155L88 143L67 155L70 130L52 113L77 107Z" fill="#e97545"/></g><g transform="rotate(12 190 180)"><rect x="151" y="133" width="99" height="117" rx="12" fill="#c65d38"/><rect x="151" y="125" width="99" height="117" rx="12" fill="#ed784e"/><text x="200" y="205" text-anchor="middle" font-family="system-ui,sans-serif" font-size="73" font-weight="800" fill="#ffeed1">?</text></g><text x="24" y="35" fill="#8b5724" font-family="system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="3">FIND YOUR MATCH</text></svg></div><div class="card-info"><h2>Memory</h2><p>Puzzle</p></div></a>
 </section>
-<section class="game-panel" id="panel" hidden aria-labelledby="game-title">
-<div class="game-heading"><h2 id="game-title" tabindex="-1"></h2><span class="score" id="score"></span></div>
-<div class="controls"><button class="btn primary" id="start">Start game</button><button class="btn" id="pause" disabled>Pause</button><button class="btn" id="close">Close game</button></div>
-<div class="screen" id="screen"><canvas id="canvas" width="600" height="400" aria-label="Game area"></canvas><div class="message" id="message" role="status"></div></div>
-<div class="memory" id="memory" hidden aria-label="Memory cards"></div>
-<div class="directions" id="directions" hidden aria-label="Snake direction controls"><button aria-label="Up" data-direction="up">↑</button><button aria-label="Left" data-direction="left">←</button><button aria-label="Down" data-direction="down">↓</button><button aria-label="Right" data-direction="right">→</button></div>
-<p class="hint" id="hint"></p><div class="notice" id="notice" role="status" aria-live="polite"></div>
-</section>
+
 </section>
 <noscript><p>Enable JavaScript in your browser to play these games.</p></noscript>
 </main>
@@ -48,59 +43,20 @@ header{background:var(--bg)}.eyebrow{color:var(--green)}.browse{background:var(-
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const canvas=$('canvas'),ctx=canvas.getContext('2d');
-let game=null,running=false,paused=false,frame=0,last=0,elapsed=0,generation=0,opener;
-let body,dir,nextDir,food,points,player,computer,ball,playerPoints,computerPoints,deck,selected,locked,moves,pairs;
-const vectors={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};
-function best(key){try{return Number(localStorage.getItem('wired-'+key))||0}catch{return 0}}
-function save(key,value){try{localStorage.setItem('wired-'+key,String(value))}catch{}}
-function message(text){$('message').textContent=text;$('message').hidden=!text}
-function score(){if(game==='snake')$('score').textContent=`Score ${points} · Best ${best('snake')}`;if(game==='pong')$('score').textContent=`You ${playerPoints} : ${computerPoints} CPU`;if(game==='memory')$('score').textContent=`Moves ${moves} · Pairs ${pairs}/8${best('memory')?' · Best '+best('memory'):''}`}
-function stop(){running=false;paused=false;cancelAnimationFrame(frame);generation++;$('pause').disabled=true;$('pause').textContent='Pause'}
-function openGame(which,button){stop();game=which;opener=button;$('panel').hidden=false;$('screen').hidden=which==='memory';$('memory').hidden=which!=='memory';$('directions').hidden=which!=='snake';$('notice').textContent='';$('game-title').textContent=which[0].toUpperCase()+which.slice(1);$('start').textContent='Start game';$('hint').textContent={snake:'Arrow keys, WASD, or the buttons below. Eat the green square. Avoid the walls and your tail. Space pauses.',pong:'Move with W/S, ↑/↓, or drag your finger or pointer over the court. First to 7 wins. Space pauses.',memory:'Choose two cards to find a matching pair. Clear all eight pairs in as few moves as possible.'}[which];reset();if(which!=='memory')message('Press Start game to play');$('panel').scrollIntoView({behavior:'smooth',block:'start'});$('game-title').focus({preventScroll:true})}
-function reset(){elapsed=0;last=0;keys.clear();if(game==='snake'){body=[{x:8,y:10},{x:7,y:10},{x:6,y:10}];dir={x:1,y:0};nextDir={...dir};points=0;placeFood();drawSnake()}else if(game==='pong'){player=160;computer=160;playerPoints=0;computerPoints=0;serve(Math.random()<.5?-1:1);drawPong()}else{moves=0;pairs=0;selected=[];locked=false;deck=['✦','●','▲','◆','☀','☂','♥','☾'].flatMap(symbol=>[{symbol,matched:false},{symbol,matched:false}]);for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}$('memory').replaceChildren();deck.forEach((card,i)=>{const b=document.createElement('button');b.className='tile';b.textContent='?';b.setAttribute('aria-label',`Card ${i+1}, face down`);b.disabled=true;b.onclick=()=>flip(i);$('memory').append(b)})}score()}
-function start(){stop();reset();running=true;$('start').textContent='Restart';$('notice').textContent='';message('');if(game==='memory'){[...$('memory').children].forEach(b=>b.disabled=false)}else{$('pause').disabled=false;frame=requestAnimationFrame(tick)}}
-function togglePause(){if(!running||game==='memory')return;paused=!paused;$('pause').textContent=paused?'Resume':'Pause';message(paused?'Paused':'');last=0;keys.clear()}
-function finish(text){stop();message(text);$('notice').textContent=text;$('start').textContent='Play again'}
-function tick(time){if(!running||game==='memory')return;const dt=last?Math.min((time-last)/1000,.05):0;last=time;if(!paused){if(game==='snake'){elapsed+=dt;if(elapsed>=Math.max(.07,.15-points*.003)){elapsed=0;stepSnake()}drawSnake()}else{stepPong(dt);drawPong()}}if(running)frame=requestAnimationFrame(tick)}
-function background(){ctx.fillStyle='#0c1120';ctx.fillRect(0,0,600,400)}
-function placeFood(){const free=[];for(let y=0;y<20;y++)for(let x=0;x<30;x++)if(!body.some(p=>p.x===x&&p.y===y))free.push({x,y});food=free[Math.floor(Math.random()*free.length)]}
-function turn(name){if(!running||paused||game!=='snake')return;const v=vectors[name];if(v&&(v.x!==-dir.x||v.y!==-dir.y))nextDir={...v}}
-function stepSnake(){dir={...nextDir};const head={x:body[0].x+dir.x,y:body[0].y+dir.y};const eat=head.x===food.x&&head.y===food.y;const tail=eat?body:body.slice(0,-1);if(head.x<0||head.x>=30||head.y<0||head.y>=20||tail.some(p=>p.x===head.x&&p.y===head.y)){finish(`Game over · Score ${points}`);return}body.unshift(head);if(eat){points++;if(points>best('snake'))save('snake',points);score();if(body.length===600){finish('You filled the board!');return}placeFood()}else body.pop()}
-function drawSnake(){background();ctx.strokeStyle='#172035';for(let x=0;x<=600;x+=20){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,400);ctx.stroke()}for(let y=0;y<=400;y+=20){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(600,y);ctx.stroke()}if(food){ctx.fillStyle='#b9f46e';ctx.fillRect(food.x*20+3,food.y*20+3,14,14)}body.forEach((p,i)=>{ctx.fillStyle=i===0?'#d8bbff':'#9270d4';ctx.fillRect(p.x*20+1,p.y*20+1,18,18)})}
-const keys=new Set();
-function serve(direction){ball={x:300,y:200,vx:direction*260,vy:(Math.random()-.5)*250}}
-function stepPong(dt){if(keys.has('arrowup')||keys.has('w'))player-=330*dt;if(keys.has('arrowdown')||keys.has('s'))player+=330*dt;player=Math.max(0,Math.min(320,player));const delta=ball.y-(computer+40);computer+=Math.sign(delta)*Math.min(Math.abs(delta),205*dt);computer=Math.max(0,Math.min(320,computer));ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;if(ball.y<8){ball.y=8;ball.vy=Math.abs(ball.vy)}if(ball.y>392){ball.y=392;ball.vy=-Math.abs(ball.vy)}if(ball.vx<0&&ball.x<=40&&ball.x>=15&&ball.y>=player-8&&ball.y<=player+88){ball.x=40;ball.vx=Math.min(480,Math.abs(ball.vx)*1.05);ball.vy=((ball.y-player-40)/40)*250}if(ball.vx>0&&ball.x>=560&&ball.x<=585&&ball.y>=computer-8&&ball.y<=computer+88){ball.x=560;ball.vx=-Math.min(480,Math.abs(ball.vx)*1.05);ball.vy=((ball.y-computer-40)/40)*250}if(ball.x<0||ball.x>600){if(ball.x<0)computerPoints++;else playerPoints++;score();if(playerPoints===7||computerPoints===7){finish(playerPoints===7?'You win!':'Computer wins. Try again!');return}serve(ball.x<0?1:-1)}}
-function drawPong(){background();ctx.strokeStyle='#35405b';ctx.setLineDash([8,10]);ctx.beginPath();ctx.moveTo(300,0);ctx.lineTo(300,400);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#b9f46e';ctx.fillRect(20,player,12,80);ctx.fillStyle='#bb9fe8';ctx.fillRect(568,computer,12,80);ctx.fillStyle='#f3f5ff';ctx.beginPath();ctx.arc(ball.x,ball.y,8,0,Math.PI*2);ctx.fill()}
-function flip(i){if(!running||locked||deck[i].matched||selected.includes(i))return;const b=$('memory').children[i];b.textContent=deck[i].symbol;b.classList.add('revealed');b.setAttribute('aria-label',`Card ${i+1}, ${deck[i].symbol}`);selected.push(i);if(selected.length!==2)return;moves++;score();const [a,c]=selected;if(deck[a].symbol===deck[c].symbol){for(const j of selected){deck[j].matched=true;const tile=$('memory').children[j];tile.className='tile matched';tile.disabled=true;tile.setAttribute('aria-label',`Card ${j+1}, matched ${deck[j].symbol}`)}selected=[];pairs++;score();if(pairs===8){running=false;if(!best('memory')||moves<best('memory'))save('memory',moves);score();$('notice').textContent=`All pairs found in ${moves} moves!`;$('start').textContent='Play again'}}else{locked=true;const version=generation;setTimeout(()=>{if(version!==generation||game!=='memory')return;for(const j of selected){const tile=$('memory').children[j];tile.textContent='?';tile.className='tile';tile.setAttribute('aria-label',`Card ${j+1}, face down`)}selected=[];locked=false},850)}}
-document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>openGame(b.dataset.game,b));
-document.querySelectorAll('[data-direction]').forEach(b=>b.onclick=()=>turn(b.dataset.direction));
-$('start').onclick=start;$('pause').onclick=togglePause;$('close').onclick=()=>{stop();game=null;$('panel').hidden=true;opener?.focus()};
-document.addEventListener('keydown',e=>{if(!game||!running||game==='memory')return;const key=e.key.toLowerCase();const map={arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'};if(map[key]||key===' '){if(e.target instanceof HTMLButtonElement&&key===' ')return;e.preventDefault();if(key===' '){if(!e.repeat)togglePause()}else{keys.add(key);turn(map[key])}}});
-document.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
-function autoPause(){keys.clear();if(running&&!paused&&game!=='memory')togglePause()}
-window.addEventListener('blur',autoPause);document.addEventListener('visibilitychange',()=>{if(document.hidden)autoPause()});
-function pointerMove(e){if(game!=='pong'||!running||paused)return;const rect=canvas.getBoundingClientRect();player=Math.max(0,Math.min(320,(e.clientY-rect.top)*400/rect.height-40))}
-
 function showView(){
-  const games=location.hash==='#games';
-  if(!games&&game){stop();game=null;$('panel').hidden=true;}
-  $('home-view').hidden=games;$('games-view').hidden=!games;
-  $('nav-home').toggleAttribute('aria-current',!games);$('nav-games').toggleAttribute('aria-current',games);
-  if(!games)$('nav-home').setAttribute('aria-current','page');else $('nav-games').setAttribute('aria-current','page');
-  document.title=games?'Games — Wired Arcade':'Wired Arcade — Free browser games';
+ const games=location.hash==='#games';
+ $('home-view').hidden=games;$('games-view').hidden=!games;
+ $('nav-home').removeAttribute('aria-current');$('nav-games').removeAttribute('aria-current');
+ $(games?'nav-games':'nav-home').setAttribute('aria-current','page');
+ document.title=games?'Games — Wired Arcade':'Wired Arcade — Free browser games';
 }
-window.addEventListener('hashchange',showView);
-showView();
+window.addEventListener('hashchange',showView);showView();
 document.querySelectorAll('[data-filter]').forEach(button=>button.onclick=()=>{
-  const filter=button.dataset.filter;let count=0;
-  document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-  document.querySelectorAll('[data-game]').forEach(card=>{card.hidden=filter!=='all'&&card.dataset.category!==filter;if(!card.hidden)count++;});
-  $('game-count').textContent=count+' game'+(count===1?'':'s');
-  if(game){stop();game=null;$('panel').hidden=true;}
+ const filter=button.dataset.filter;let count=0;
+ document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ document.querySelectorAll('[data-game]').forEach(card=>{card.hidden=filter!=='all'&&card.dataset.category!==filter;if(!card.hidden)count++;});
+ $('game-count').textContent=count+' game'+(count===1?'':'s');
 });
-
-canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);pointerMove(e)});canvas.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)pointerMove(e)});
 </script>
 </body>
 </html>
