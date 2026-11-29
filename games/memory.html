@@ -63,5 +63,6 @@ function pointerMove(e){if(game!=='pong'||!running||paused)return;const rect=can
 canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);pointerMove(e)});canvas.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)pointerMove(e)});
 
 openGame('memory',null);
+start();
 $('pause').hidden=true;
 </script></body></html>
