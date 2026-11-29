@@ -29,6 +29,9 @@ main,footer{width:min(1200px,92%)}.brand{font-size:24px;white-space:nowrap}.bran
 header{background:var(--bg)}.eyebrow{color:var(--green)}.browse{background:var(--green);color:#16200c}.card{background:var(--panel);box-shadow:none}.card:hover{box-shadow:0 8px 24px #0003}.filter{background:var(--panel);color:var(--muted)}.filter[aria-pressed=true]{color:#16200c}.btn{background:#252e44;color:var(--ink)}.primary{background:var(--green);color:#16200c}.notice{color:var(--green)}
 
 .card{color:var(--ink);text-decoration:none}.back-link{display:inline-block;color:var(--green);margin:30px 0 0;text-decoration:none;font-weight:700}.back-link:hover{text-decoration:underline}.game-heading h1{font-size:26px;letter-spacing:-.5px;margin:0}.game-page .game-panel{margin-top:20px}
+
+.content-section{max-width:850px;margin:34px auto 10px;color:var(--muted);line-height:1.75}.content-section h2,.content-section h3{color:var(--ink);line-height:1.25}.content-section h2{font-size:24px;margin:0 0 10px}.content-section h3{font-size:17px;margin:22px 0 5px}.content-section p{margin:8px 0 14px}.site-footer-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:12px}.site-footer-links a{color:var(--green);text-decoration:underline;text-underline-offset:3px}.site-footer-links a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.about-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}.about-grid article{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.about-grid h3{margin:0 0 8px}.about-grid p{font-size:14px;margin:0}@media(max-width:700px){.about-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -43,9 +46,10 @@ header{background:var(--bg)}.eyebrow{color:var(--green)}.browse{background:var(-
 </section>
 
 </section>
+<section class="content-section" aria-labelledby="about-arcade"><h2 id="about-arcade">A small arcade made for the browser</h2><p>Wired Arcade is a collection of lightweight games made to open directly in a web browser. The four built-in games are original projects for this site: Snake, Pong, Memory, and Delivery Dash. No account or game download is needed to play them.</p><div class="about-grid"><article><h3>Quick games, clear rules</h3><p>Each game explains its controls on the page. Snake and Pong support keyboard play, while Memory uses clickable cards. Delivery Dash includes keyboard and touch controls.</p></article><article><h3>Made for everyday devices</h3><p>The 2D games use the browser canvas. Delivery Dash uses a small Three.js scene with simple shapes. A current browser and an internet connection are needed to load the site and its external game libraries.</p></article><article><h3>Your records stay in your browser</h3><p>Snake, Pong, and Memory save best results in browser storage when it is available. Clearing this site’s browser data removes those records.</p></article></div><p>Want the background and project details? Read <a href="about.html">About Wired Arcade</a>, or see the <a href="privacy.html">Privacy Policy</a>.</p></section>
 <noscript><p>Enable JavaScript in your browser to play these games.</p></noscript>
 </main>
-<footer>Built for quick breaks. Best scores stay in this browser when storage is available.</footer>
+<footer>Built for quick breaks. Best scores stay in this browser when storage is available.<nav class="site-footer-links" aria-label="Site information"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
