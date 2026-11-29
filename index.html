@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f5f5f7">
+<meta name="theme-color" content="#111522">
 <meta name="description" content="Three free, lightweight browser games: Snake, Pong, and Memory.">
 <title>Wired Arcade — Free browser games</title>
 <style>
@@ -17,6 +17,10 @@ main,footer{width:min(1200px,92%)}.brand{font-size:24px;white-space:nowrap}.bran
 @media(min-width:950px){.cards{grid-template-columns:repeat(5,minmax(0,1fr))}.card{max-width:none}}
 @media(max-width:650px){header{gap:24px;min-height:72px;flex-wrap:wrap;padding-top:14px}.tag{display:none}nav{min-height:52px;gap:20px}.brand{font-size:20px}.hero{padding:52px 0 64px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{padding:0;max-width:none}.art{height:auto}.card-info{padding:12px}.card h2{font-size:18px}.library-header{align-items:flex-start;flex-direction:column;gap:0}.library{padding-top:30px}.game-heading{align-items:flex-start}.controls .btn{padding:9px 12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Original Wired Arcade colors, with the game library layout retained. */
+:root{color-scheme:dark;--bg:#111522;--panel:#1b2133;--muted:#adb7cf;--ink:#f3f5ff;--green:#b9f46e;--line:#343e56}
+header{background:var(--bg)}.eyebrow{color:var(--green)}.browse{background:var(--green);color:#16200c}.card{background:var(--panel);box-shadow:none}.card:hover{box-shadow:0 8px 24px #0003}.filter{background:var(--panel);color:var(--muted)}.filter[aria-pressed=true]{color:#16200c}.btn{background:#252e44;color:var(--ink)}.primary{background:var(--green);color:#16200c}.notice{color:var(--green)}
 </style>
 </head>
 <body>
