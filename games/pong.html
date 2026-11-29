@@ -22,6 +22,9 @@ main,footer{width:min(1200px,92%)}.brand{font-size:24px;white-space:nowrap}.bran
 header{background:var(--bg)}.eyebrow{color:var(--green)}.browse{background:var(--green);color:#16200c}.card{background:var(--panel);box-shadow:none}.card:hover{box-shadow:0 8px 24px #0003}.filter{background:var(--panel);color:var(--muted)}.filter[aria-pressed=true]{color:#16200c}.btn{background:#252e44;color:var(--ink)}.primary{background:var(--green);color:#16200c}.notice{color:var(--green)}
 
 .card{color:var(--ink);text-decoration:none}.back-link{display:inline-block;color:var(--green);margin:30px 0 0;text-decoration:none;font-weight:700}.back-link:hover{text-decoration:underline}.game-heading h1{font-size:26px;letter-spacing:-.5px;margin:0}.game-page .game-panel{margin-top:20px}
+
+.content-section{max-width:850px;margin:34px auto 10px;color:var(--muted);line-height:1.75}.content-section h2,.content-section h3{color:var(--ink);line-height:1.25}.content-section h2{font-size:24px;margin:0 0 10px}.content-section h3{font-size:17px;margin:22px 0 5px}.content-section p{margin:8px 0 14px}.site-footer-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:12px}.site-footer-links a{color:var(--green);text-decoration:underline;text-underline-offset:3px}.site-footer-links a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+
 </style></head>
 <body class="game-page"><header><div class="brand">wired<span>arcade.</span></div><nav aria-label="Main navigation"><a href="../index.html" id="nav-games" aria-current="page">Games</a><a href="../emulator.html" id="nav-emulator">Emulator</a></nav><span class="tag">Open. Play. Repeat.</span></header><main><a class="back-link" href="../index.html">← Back to Games</a><section class="game-panel" id="panel" hidden aria-labelledby="game-title">
 <div class="game-heading"><h1 id="game-title">Pong</h1><span class="score" id="score"></span></div>
@@ -30,7 +33,8 @@ header{background:var(--bg)}.eyebrow{color:var(--green)}.browse{background:var(-
 <div class="memory" id="memory" hidden aria-label="Memory cards"></div>
 <div class="directions" id="directions" hidden aria-label="Snake direction controls"><button aria-label="Up" data-direction="up">↑</button><button aria-label="Left" data-direction="left">←</button><button aria-label="Down" data-direction="down">↓</button><button aria-label="Right" data-direction="right">→</button></div>
 <p class="hint" id="hint"></p><div class="notice" id="notice" role="status" aria-live="polite"></div>
-</section><noscript><p>Enable JavaScript in your browser to play Pong.</p></noscript></main><footer>Built for quick breaks. Best scores stay in this browser when storage is available.</footer><script>
+</section><noscript><p>Enable JavaScript in your browser to play Pong.</p></noscript><section class="content-section" aria-labelledby="about-game"><h2 id="about-game">How to play Pong</h2><p>Move your paddle to return the ball and keep the rally alive. The first player to reach seven points wins. The ball changes direction as it meets the paddles and court edges, so move early and cover the likely return path.</p><h3>Controls and scoring</h3><p>Move with W/S or the up and down arrow keys. On a touch screen, drag over the court. Space pauses the match. Your best result is saved in this browser when local storage is available.</p></section>
+</main><footer>Built for quick breaks. Best scores stay in this browser when storage is available.<nav class="site-footer-links" aria-label="Site information"><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav></footer><script>
 'use strict';
 const $=id=>document.getElementById(id);
 const canvas=$('canvas'),ctx=canvas.getContext('2d');
